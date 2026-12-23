@@ -689,7 +689,7 @@ details p{margin:0 0 18px;color:var(--mute)}
   var ds = document.querySelector('.drs'); if (ds) ds.addEventListener('submit', function(ev){ ev.preventDefault(); q.value = ds.q.value; shown = STEP; apply(true); drawer(false); toShop(); });
   /* recently viewed rail */
   var rec = LS.get('pp_recent'), rr = document.getElementById('recentrail');
-  if (rr && rec.length) { var bySlug = {}; cards.forEach(function(c){ var a = c.querySelector('.cimg'); bySlug[a.getAttribute('href').slice(1)] = c; });
+  if (rr && rec.length) { var bySlug = {}; cards.forEach(function(c){ var a = c.querySelector('.cimg'); bySlug[a.getAttribute('href').replace(/^#/, '').replace(/\.html$/, '')] = c; });
     rec.forEach(function(s){ if (bySlug[s]) { var n = bySlug[s].cloneNode(true); n.hidden = false; rr.appendChild(n); } });
     if (rr.children.length) document.getElementById('recent').hidden = false; paintFav(); }
 })();
